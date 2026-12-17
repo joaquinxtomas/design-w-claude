@@ -5,7 +5,7 @@ Usage:  python3.11 render_inflated.py config.json [preview]
         'preview' renders small and fast (about 20 s) for checking shapes; omit it for the final render.
 Writes: <out_dir>/title.png (RGBA, transparent) -> place it in the piece with the PSD builder.
 
-Requirements: Python 3.11 + pip install bpy numpy (bpy is Blender as a Python module, ~300 MB, CPU only).
+Requirements: Python 3.11 + pip install bpy numpy (bpy is Blender as a Python module, ~300 MB).
 Config keys used here (see ../examples/spooky_class.json):
   front {"color": [r,g,b] 0-1, "roughness", "metallic", "coat", "subsurface"}
   rim   {"color", "roughness", "metallic", "coat"}   (ignored if the pieces have no rim)
@@ -13,6 +13,7 @@ Config keys used here (see ../examples/spooky_class.json):
   lights: "studio" (default)  key strip top-left, warm fill right, low bounce, soft top
   height  height exaggeration (0.55 default; higher = puffier)
   render {"scale": 0.75, "samples": 40, "step": 2}
+  device  "auto" (default: GPU if Blender finds one, else CPU) or "cpu"
 """
 import json, sys
 import numpy as np
@@ -28,7 +29,34 @@ SCALE, SAMPLES, STEP = (0.35, 16, 4) if PREVIEW else (R.get("scale", 0.75), R.ge
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
+sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
+
+
+def gpu():
+    """Use a GPU when Blender finds one (Claude Code on the user's machine); keep CPU otherwise."""
+    if cfg.get("device", "auto") == "cpu":
+        return "CPU"
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA", "METAL", "HIP", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            devs = [d for d in prefs.devices if d.type == kind]
+            if devs:
+                for d in devs:
+                    d.use = True
+                sc.cycles.device = "GPU"
+                return kind
+    except Exception:
+        pass
+    return "CPU"
+
+
+DEVICE = gpu()
+sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 sc.render.film_transparent = True
 sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "Medium High Contrast"
 
@@ -109,4 +137,4 @@ sc.render.resolution_x = int(Ww * SCALE); sc.render.resolution_y = int(Hh * SCAL
 sc.render.filepath = OUT + ("title_preview.png" if PREVIEW else "title.png")
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
 bpy.ops.render.render(write_still=True)
-print("saved", sc.render.filepath)
+print("saved", sc.render.filepath, "on", DEVICE)

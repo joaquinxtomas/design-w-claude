@@ -34,6 +34,7 @@ R_INF = float(cfg.get("inflate_radius", 75))
 RIM = cfg.get("rim", {"grow": 26, "offset": [14, -9], "radius": 40})
 DRIP_SCALE = float(cfg.get("drip_style", {}).get("scale", 0.85))
 OUT = cfg["out_dir"].rstrip("/") + "/"
+import os; os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(JIT.get("seed", 4))
 
 

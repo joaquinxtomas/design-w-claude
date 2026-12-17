@@ -4,44 +4,38 @@
 - Industry: 
 - Audience: 
 - Tone: (e.g. warm, short sentences, no emojis)
-- Usual channels and formats: stories 1080×1920, post 1080×1350
+- Usual formats: story 1080×1920, post 1080×1350
 
 ## Visual identity
 - Logo: [light file] / [dark file] — usual placement:
 - Colors (HEX): primary ___, secondary ___, text ___, background ___
-- Fonts:
-  - Headlines: [real name] (preview fallback: ___)
-  - Body: [real name] (fallback: ___)
-- Photos: style (e.g. warm, interiors, natural light) — treatment (e.g. 30–60% darkening)
+- Fonts (real name · PostScript name · preview fallback):
+  - Headlines: 
+  - Body: 
+- Photos: style (e.g. warm, natural light) — treatment (e.g. gradient veil 0.1 → 0.8 at the bottom)
 
 ## Layout rules
-- Safe zone: 250 px clear at top and bottom (stories)
-- Side margins: ___ px
-- Alignment: ___
-- Hierarchy: headline ___ px, subhead ___ px, line height ___
+- Safe zone: 250 px top and bottom (stories) · side margins ___ px · alignment ___
+- Hierarchy: headline ___ px (tracking ___), subhead ___ px, CTA ___ px, line height ___
 
-## Preferred delivery
-- [ ] PNG preview
-- [ ] Layered PSD
-- [ ] .jsx script with editable text
+## Delivery
+- [ ] PNG + PSD + .jsx (default)
 - [ ] Figma frame — file: [link]
 
 ## Sources
 ### Brand (authoritative)
 - Website: 
 - Instagram: 
-- Other: 
 ### Inspiration (ideas only, never copy)
 - 
 
-What was learned from each link: `referencias/fuentes.md` (design folder) or the "Source notes" section.
+Notes on what each link taught: `referencias/fuentes.md` (design folder) or "Source notes".
 
 ## Saved styles
 ### [style name]
 - Purpose: 
-- Layout: 
-- Type and sizes: 
-- Photo: 
+- Layout · type and sizes · photo treatment: 
+- Spec: `estilos/[style].json`
 - Minimal request: "[e.g. closed notice, back on Tuesday 3rd, photo attached]"
 
 ## Pending

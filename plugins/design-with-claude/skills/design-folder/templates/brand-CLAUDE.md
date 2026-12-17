@@ -10,7 +10,7 @@ Ficha completa en `brand.md`. Estilos aprobados en `estilos/`. Historial en `his
 - (agregar acá cada "siempre…" / "nunca…" que diga el cliente)
 
 ## Estilos guardados
-- (nombre — para qué sirve — `estilos/<nombre>.md`)
+- (nombre — para qué sirve — `estilos/<nombre>.md` + `.json`)
 
 ## Fuentes de referencia
 - Links de la marca e inspiración, y lo aprendido de cada uno: `referencias/fuentes.md`.

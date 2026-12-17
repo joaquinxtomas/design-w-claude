@@ -1,66 +1,47 @@
 ---
 name: design-from-ideas
 description: >
-  This skill should be used when there is no exact reference piece and the user describes an idea:
-  "I want this texture", "something inspired by…", "70s look", "it should feel like…",
-  "a typeface inspired by…", "no reference, but it should convey…" (also in Spanish: "quiero esta
-  textura", "inspirado en…"). It turns ideas (textures, materials, eras, artists, feelings) into a
-  concrete design direction, gets it approved, and only then designs with the design-piece skill.
-  Load it before designing anything that starts from an idea rather than a reference.
+  Turn an idea with no exact reference (texture, material, era, artist, feeling) into a written
+  design direction, get it approved, then design with design-piece. Use for "I want this texture",
+  "inspired by…", "70s look", "it should feel like…", "a typeface inspired by…"; Spanish: "quiero esta
+  textura", "inspirado en…", "que se sienta…", "estilo años 70".
 metadata:
-  version: "0.3.0"
+  version: "0.8.0"
 ---
 
 # Design from ideas
 
-When there is no similar piece to copy, design from ideas and turn them into concrete decisions. Propose the direction in writing before designing: it is cheap and avoids redoing work.
+No piece to copy: turn ideas into concrete decisions, in writing, before designing. It is cheap and avoids redoing work. Reply in the user's language.
 
-Always reply in the user's language (the original user writes in Spanish).
+## 1. Read the ideas
 
-## 1. Understand the ideas
+Ideas can be textures and materials, eras or movements, artists or works, mood photos or palettes, words or feelings. For each image, settle what to take and what not ("only the texture, not the colors"). For an artist or a work, name the specific works, one line each.
 
-Accept as idea references:
-- Textures and materials (plaster, kraft paper, marble, fabric, neon).
-- Eras or movements (Renaissance, Bauhaus, 70s posters).
-- Artists or works ("Michelangelo's frescoes").
-- Mood photos or palettes.
-- Words or feelings ("silence", "neighborhood party").
+## 2. Propose a direction
 
-For each image, ask or infer what to take and what not to ("from this photo only the texture, not the colors"). If the idea is an artist or a work, identify the specific works and explain each in one line.
+A short "Idea → Design decision" table, then wait for approval or corrections (or give 2–3 directions in a few lines each if the user wants options):
 
-## 2. Propose a written direction
-
-Present a short "Idea → Design decision" table covering:
-
-| Aspect | What to define |
+| Aspect | Define |
 | --- | --- |
-| Type | Family and why it comes from the idea (e.g. Roman capitals on the Sistine Chapel plaques → Cinzel) |
-| Palette | 3 to 5 HEX colors and where they come from |
+| Type | Family and why it comes from the idea (Sistine plaques → Roman capitals → Cinzel) |
+| Palette | 3–5 HEX and where each comes from |
 | Texture | Material or treatment (plaster, grain, paper) |
 | Layout | Structure and hierarchy (central arch, plaque, margins) |
 | Elements | Graphic devices (cornices, frames, stamps) |
 
-Wait for approval or corrections. If the user prefers options, propose 2 or 3 different directions in a few lines each.
+Full worked case: `references/example-michelangelo.md` (read it only when the idea is an artist or a period).
 
-See `references/example-michelangelo.md` for a complete case.
+## 3. Sketch and build
 
-## 3. Sketch
+- One sketch, or 2–3 only if asked.
+- Textures from code (noise, cracks, grain; `wear()` in design-piece's script) as `custom` layers, never copied images.
+- If available: theme-factory (palette + pairing), canvas-design (exploratory pieces), algorithmic-art (original backgrounds). Marketing's brand voice for copy when there is none.
+- Hand over to design-piece with the direction as the style: spec, check, review, delivery.
 
-- With the direction approved, make 2 or 3 different sketches only if the user asked for them; otherwise one.
-- If available, lean on Anthropic's skills: theme-factory (palette + font pairing), canvas-design (exploratory pieces), algorithmic-art (original textures and backgrounds).
-- Generate textures with code (noise, cracks, grain) instead of copying other people's images.
-- If the Marketing plugin is installed and the piece has no final copy, draft it with its brand-voice skill so words and look come from the same idea.
+## 4. Save
 
-## 4. Design and deliver
-
-Hand over to the design-piece skill with the direction as the style, to build, review and deliver in the requested format.
-
-## 5. Save the direction
-
-If the user approves the result, offer to save it as a named style in the brand's design system or brand.md ("fresco style") using the brand-setup skill.
+Approved → offer to save it as a named style ("fresco style") with brand-setup, spec included.
 
 ## Limits
 
-- Drawing inspiration from old, public-domain works is free.
-- With current artists, brands or designs: take the idea, do not reproduce the work or its recognizable elements.
-- Do not use photos of real public figures in pieces.
+Public-domain works are free to draw from. Current artists, brands or designs: take the idea, not the work or its recognizable elements. No photos of real public figures.

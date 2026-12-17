@@ -4,15 +4,14 @@ Use this when the user gives an Instagram account (`@brand`, a profile link or a
 
 ## Before starting
 
-- Check the brand's source notes first (`fuentes.md`, see `sources.md`): if this account was checked recently enough for the task, use the notes instead of browsing again.
-
+- Source notes first (`fuentes.md`, see `sources.md`): if this account was checked recently enough for the task, use them and do not browse.
 - A browser is needed: the built-in browser of the Claude desktop app or Claude in Chrome. Load that browser's skill before the first step. With no browser available, go straight to "Fallback".
 - Work with the user's own Instagram session in that browser. Logged out, Instagram shows very little; if a login wall appears, ask the user to sign in themselves (never type credentials).
 - Say in one line before starting: Claude only looks, at a normal pace, a handful of posts, and opening highlights shows the brand that their account viewed them.
 
 ## Account safety rules (always)
 
-Instagram's terms forbid collecting information in automated ways, and accounts that look automated can be restricted. Keep the activity indistinguishable from a person browsing:
+Instagram's terms forbid collecting information in automated ways, and accounts that look automated can be restricted. Keep the activity light and manual, as a person browsing would:
 
 - **Read only.** Never like, follow, comment, reply to stories, send messages, save posts or change anything on the account.
 - **Few items.** At most about 12 grid posts, 3 carousels and 2 highlights per brand per request. If more is needed, ask the user first.
@@ -41,13 +40,11 @@ Describe concretely, at 1080 px width:
 
 ## Record it
 
-- Update the account's block in the source notes (`fuentes.md`) with today's date and what was learned.
-
-- With a design folder: save the opened posts' images in `referencias/instagram/YYYY-MM-DD_<topic>.jpg` (on the user's computer, Claude Code can save the original full-resolution file; otherwise capture the opened post at 1:1 in tiles and stitch them) and add what was learned to `referencias/instagram/notas.md`.
-
-- Add the findings to the brand's design system (or brand.md) marked "source: Instagram (approximate)". Ask for the real logo, font files and photos; they always beat screenshots.
-- A campaign becomes a **saved style** (e.g. "BRAVA Sessions") so later pieces take one line.
-- Use the screenshots only as reference. Do not reuse the brand's photos or artwork inside new pieces unless the user provides the files or confirms the brand owns them and wants them reused.
+- The account's block in the source notes (`fuentes.md`): today's date and what was learned. That is the only place for notes.
+- Design folder: the opened posts' images in `referencias/instagram/YYYY-MM-DD_<topic>.jpg` (Claude Code on the user's computer can save the full-resolution original; otherwise capture the opened post at 1:1).
+- The brand's design system (or brand.md), marked "source: Instagram (approximate)". Ask for the real logo, font files and photos: they beat screenshots.
+- A campaign becomes a **saved style** (e.g. "BRAVA Sessions").
+- Screenshots are reference only: never reuse the brand's photos or artwork in new pieces unless the user provides the files or confirms the brand wants them reused.
 
 ## Fallback (no browser, logged out or warning)
 

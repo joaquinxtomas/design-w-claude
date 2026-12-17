@@ -37,6 +37,7 @@ This plugin is the glue; these do specialized parts and it uses them automatical
 | **Design** (Anthropic) | Customize → Plugins → Discover | Critique of the piece before delivery (hierarchy, contrast) |
 | **Adobe** | Customize → Plugins → Discover (or the Adobe connector) | Photo prep, licensed fonts, per-channel versions |
 | **Figma** | Settings → Connectors | Build pieces natively in your Figma file |
+| **CoDesign** (IMG.LY) | Customize → Plugins, if your directory lists it | Turn a flat reference into editable layers, animated version of an approved piece, more formats |
 
 ### How it all fits
 
@@ -145,6 +146,7 @@ El plugin funciona solo, pero **si tenés estos instalados los usa** para su par
 | **Design** | Personalizar → Plugins → Discover | Revisa la pieza antes de entregarla (jerarquía, contraste, legibilidad) |
 | **Adobe** | Personalizar → Plugins → Discover | Prepara fotos, busca fuentes y genera las versiones para cada red |
 | **Figma** | Configuración → Conectores | Arma las piezas directo en tu archivo de Figma |
+| **CoDesign** (IMG.LY) | Personalizar → Plugins, si aparece en tu directorio | Separa en capas una referencia plana, hace la versión animada de una pieza aprobada y más formatos |
 
 Para Adobe y Figma, la primera vez te pide iniciar sesión con tu cuenta.
 
@@ -173,6 +175,9 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 - **PSD**: el archivo de Photoshop con cada elemento en su capa y con nombre (Foto, Título, Logo…). Ojo: acá **los textos vienen como imagen**.
 - **Script `.jsx`**: convierte esos textos en **texto editable de verdad** (misma letra, tamaño y posición).
 - **Tipografías** (si hacen falta): los archivos de las fuentes para instalar.
+- **spec.json**: la receta de la pieza (capas, textos, posiciones). Repetirla con otro texto o foto es cambiar dos valores, sin rediseñar.
+
+Antes de entregarte la pieza, Claude corre un chequeo automático (contraste del texto sobre la foto, zona segura, márgenes, textos encimados, fotos agrandadas de más) y corrige lo que encuentre.
 
 ### 5. Terminar la pieza en Photoshop (con el `.jsx`)
 
@@ -257,6 +262,7 @@ Del plugin **Marketing** (si lo tenés):
 
 ## Changelog
 
+- **0.8.0** — Leaner and sturdier. `build_psd.py` now builds a whole piece from a JSON spec in one command: PNG + PSD + a generated `.jsx` (editable text at the exact baseline, font check, rescale-safe) + an automatic check (contrast against the photo, safe zone, margins, overlapping texts, upscaled photos); it keeps the font's kerning with tracking, fits headlines to a width, and adds soft shadows. PSDs are written with `psd-tools` (pytoshop no longer installs on Python 3.13). Saved styles keep their spec, so a repeat piece is a copy with new text. Shorter skill descriptions and bodies (about 40% fewer tokens loaded), duplicated sections merged (Adobe guide into companion plugins), one place for source notes, a scored review rubric, CoDesign and Anthropic design skills mapped as companions, render-3d uses the GPU when Blender finds one.
 - **0.7.0** — Brand sources: every link of a brand (website, social accounts, brand manual, inspiration) in the design system and brand.md, plus `fuentes.md` notes with what was learned from each link and when, so sources are not analyzed again every time. Websites become an official source (exact fonts, colors and SVG logo read from the code).
 - **0.6.0** — New `design-folder` skill: creates and keeps updated a folder per brand on your computer (CLAUDE.md, brand.md, history, styles, references, pieces, 3D configs, pending jobs for Claude Code), from requests like "add this to the design folder". Brand-setup, design-piece, render-3d and Instagram references now save into it when it exists.
 - **0.5.0** — New `render-3d` skill: inflated 3D titles with drips and a glossy rim (2D silhouette → inflate → Blender render), with a tested recipe. Design-piece now ends deliveries with 1–2 concrete routes to get closer when something is approximate (Illustrator Inflate, Blender connector, Firefly, Adobe Fonts…).
