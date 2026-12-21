@@ -1,6 +1,6 @@
-# Design with Claude
+# Capas
 
-A Claude plugin for graphic designers: set up a brand once, ask for a piece with a short brief (or just an idea), and get it back editable in Photoshop or Figma.
+A Claude plugin for graphic designers (*capas* is Spanish for layers; it was called *design-with-claude* until 0.7): set up a brand once, ask for a piece with a short brief (or just an idea), and get it back editable in Photoshop or Figma.
 
 Built for social media work (Instagram stories, posts, flyers), but it works for any graphic piece.
 
@@ -10,22 +10,23 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise).
 
 1. Open Claude (web or desktop app) and go to **Customize → Plugins**.
 2. Click **Add marketplace** and paste: `joaquinxtomas/design-w-claude`
-3. Find **design-with-claude** in the list and click **Install**.
+3. Find **Capas** in the list and click **Install**.
 4. Optional but recommended: in **Settings → Connectors**, connect **Figma** and **Adobe** and sign in with your own accounts.
 
 Turn on **Sync automatically** on the marketplace so updates arrive on their own.
+
+**Coming from design-with-claude?** Commands now start with `/capas:`. Claude Code moves your install to the new name by itself after you update the marketplace. In the Claude app, if the plugin is missing after the update, install **Capas** from the same marketplace. Your brands, design systems and folders do not change.
 
 ### Claude Code (installed separately)
 
 Plugins installed in the Claude app are **not** shared with Claude Code; install it there too. Inside a Claude Code session (desktop app → **Code**, or the terminal):
 
 ```
-/plugin marketplace add joaquinxtomas/design-w-claude
-/plugin install design-with-claude@design-with-claude
+/plugin install capas --marketplace joaquinxtomas/design-w-claude
 /reload-plugins
 ```
 
-Update later with `/plugin marketplace update design-with-claude`. For Instagram references in Claude Code, install the **Claude in Chrome** extension and start with `claude --chrome` (or run `/chrome` in a session). Claude Code cannot read Claude Projects or chats: keep each brand's context in the design folder (see the design-folder skill).
+Update later with `/plugin marketplace update design-with-claude` (the marketplace keeps its original name so nobody has to add it again). For Instagram references in Claude Code, install the **Claude in Chrome** extension and start with `claude --chrome` (or run `/chrome` in a session). Claude Code cannot read Claude Projects or chats: keep each brand's context in the design folder (see the design-folder skill).
 
 ## Recommended companion plugins
 
@@ -63,6 +64,12 @@ Tip: create one Claude **Project per client**. When something in a delivery is a
 
 **Claude or Claude Code?** Use the Claude app day to day (brands, references, pieces, Figma). Use Claude Code (desktop app → Code) for heavy work on your computer: faster 3D with your GPU, your installed fonts, running the `.jsx` in Photoshop, big batches. Claude Code reads the design folder, not your Projects or chats.
 
+### Checked before you see it
+
+Every piece goes through a script that measures it: text identical to your brief, nothing cut, covered or overlapping, enough contrast, and everything important inside the safe zone. Claude fixes what fails, then looks at the piece.
+
+Say whether a vertical piece is a **story**, a **Reel** or an **ad**: Reels and ads need much more free space at the bottom (672 px instead of 250).
+
 ### References from Instagram
 
 Needs the Claude desktop app with a browser (built-in browser or Claude in Chrome) where you are signed in to Instagram. Claude only looks: no likes, follows or messages, a handful of posts at a normal pace, and it stops if Instagram shows any warning. Opening highlights shows the brand that your account viewed them. Colors and fonts from screenshots are approximate, so share the real files when you have them. No browser? Send 3–5 screenshots instead.
@@ -73,11 +80,11 @@ Skills usually start on their own. To make sure one runs, start your message wit
 
 | Command | What it does | Example |
 | --- | --- | --- |
-| `/design-with-claude:brand-setup` | Sets up a brand (colors, fonts, logo, tone) as a design system in Claude, from files or from its Instagram, or saves an approved style | `/design-with-claude:brand-setup Set up the brand for "Raíz", a neighborhood flower shop. Use @raiz.flores on Instagram.` |
-| `/design-with-claude:design-piece` | Designs a piece from a short brief and delivers PNG + layered PSD + `.jsx` (editable text), or builds it in Figma | `/design-with-claude:design-piece Story for Raíz: "PEONIES ARE HERE". Use the attached photo.` |
-| `/design-with-claude:design-folder` | Creates and updates the design folder: one folder per brand with CLAUDE.md, brand.md, styles, references, pieces and jobs for Claude Code | `/design-with-claude:design-folder Create the design folder in Documents and add BRAVA.` |
-| `/design-with-claude:render-3d` | Renders a 3D title (inflated letters, drips, glossy rim) as a transparent PNG for the piece | `/design-with-claude:render-3d "SPOOKY CLASS", cream letters with drips on a glossy red base, like the attached post.` |
-| `/design-with-claude:design-from-ideas` | No reference? Turns an idea (texture, era, artist, feeling) into a design direction, gets your OK, then designs | `/design-with-claude:design-from-ideas A story inspired by 70s movie posters for the summer sale.` |
+| `/capas:brand-setup` | Sets up a brand (colors, fonts, logo, tone) as a design system in Claude, from files or from its Instagram, or saves an approved style | `/capas:brand-setup Set up the brand for "Raíz", a neighborhood flower shop. Use @raiz.flores on Instagram.` |
+| `/capas:design-piece` | Designs a piece from a short brief and delivers PNG + layered PSD + `.jsx` (editable text), or builds it in Figma | `/capas:design-piece Story for Raíz: "PEONIES ARE HERE". Use the attached photo.` |
+| `/capas:design-folder` | Creates and updates the design folder: one folder per brand with CLAUDE.md, brand.md, styles, references, pieces and jobs for Claude Code | `/capas:design-folder Create the design folder in Documents and add BRAVA.` |
+| `/capas:render-3d` | Renders a 3D title (inflated letters, drips, glossy rim) as a transparent PNG for the piece | `/capas:render-3d "SPOOKY CLASS", cream letters with drips on a glossy red base, like the attached post.` |
+| `/capas:design-from-ideas` | No reference? Turns an idea (texture, era, artist, feeling) into a design direction, gets your OK, then designs | `/capas:design-from-ideas A story inspired by 70s movie posters for the summer sale.` |
 
 Useful commands from the companion **Marketing** plugin (if installed):
 
@@ -122,18 +129,19 @@ Necesitás un plan pago de Claude (Pro, Max, Team o Enterprise).
 
 1. Andá a **Personalizar → Plugins**.
 2. Tocá **Add marketplace** y pegá: `joaquinxtomas/design-w-claude`
-3. Buscá **design-with-claude** y tocá **Instalar**.
+3. Buscá **Capas** y tocá **Instalar**.
 4. En ese mismo marketplace, activá **Sync automatically** para que las mejoras te lleguen solas.
+
+**¿Venís de design-with-claude?** Es el mismo plugin con otro nombre; ahora los comandos empiezan con `/capas:`. En Claude Code, la instalación pasa sola al nombre nuevo cuando actualizás el marketplace. En la app de Claude, si después de actualizar no aparece, instalá **Capas** desde el mismo marketplace. Tus marcas, sistemas de diseño y carpetas no cambian.
 
 **En Claude Code se instala aparte** (lo que instalás en la app no aparece ahí). Abrí una sesión de Claude Code (app de escritorio → pestaña **Code**) y escribí, uno por vez:
 
 ```
-/plugin marketplace add joaquinxtomas/design-w-claude
-/plugin install design-with-claude@design-with-claude
+/plugin install capas --marketplace joaquinxtomas/design-w-claude
 /reload-plugins
 ```
 
-Para actualizarlo en Claude Code: `/plugin marketplace update design-with-claude`, después `/plugin update design-with-claude@design-with-claude` y `/reload-plugins`.
+Para actualizarlo en Claude Code: `/plugin marketplace update design-with-claude`, después `/plugin update capas@design-with-claude` y `/reload-plugins`. (El marketplace conserva su nombre original para que nadie tenga que volver a agregarlo.)
 
 ### 2. Plugins que lo complementan (opcional, recomendado)
 
@@ -155,7 +163,7 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 | Escribí algo como | Qué pasa |
 | --- | --- |
 | "Configurá la marca de [cliente]" + su web, su Instagram, logo o aunque sea una foto | Arma el sistema de diseño de la marca (colores, letras, logo, tono, links) y lo guarda en Claude |
-| "Diseñá una historia: 'HOY ABRIMOS TARDE', foto adjunta" | Diseña y te entrega PNG, PSD y el script para Photoshop |
+| "Diseñá una historia: 'HOY ABRIMOS TARDE', foto adjunta" | Diseña, controla la pieza y te entrega PNG, PSD y el script para Photoshop |
 | "Armame las 3 historias de la semana: lunes…, miércoles…, viernes…" | Te propone los textos, espera tu OK, hace una, y cuando la aprobás hace el resto |
 | "Título más chico, oscurecé menos la foto" | Cambia solo eso |
 | "Guardá esto como estilo 'aviso de horario'" | La próxima vez alcanza con una línea: "aviso de horario, abrimos a las 12" |
@@ -173,6 +181,10 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 - **PSD**: el archivo de Photoshop con cada elemento en su capa y con nombre (Foto, Título, Logo…). Ojo: acá **los textos vienen como imagen**.
 - **Script `.jsx`**: convierte esos textos en **texto editable de verdad** (misma letra, tamaño y posición).
 - **Tipografías** (si hacen falta): los archivos de las fuentes para instalar.
+
+**Antes de mostrártela, Claude la mide** con un script: que el texto sea igual al que pediste, que nada quede cortado, tapado o encimado, que haya contraste y que todo lo importante esté en la zona segura. Corrige lo que falle y después la mira.
+
+**Decile si es historia, Reel o anuncio.** Los Reels y los anuncios verticales necesitan mucho más espacio libre abajo (672 px en vez de 250).
 
 ### 5. Terminar la pieza en Photoshop (con el `.jsx`)
 
@@ -241,11 +253,11 @@ Normalmente las skills se activan solas. Si querés asegurarte de que use una, e
 
 | Comando | Qué hace | Ejemplo |
 | --- | --- | --- |
-| `/design-with-claude:brand-setup` | Configura una marca (colores, tipografías, logo, tono, links) a partir de archivos, su web o su Instagram, o guarda un estilo aprobado | `/design-with-claude:brand-setup Configurá la marca de "Raíz" con su web raizflores.com y su Instagram @raiz.flores.` |
-| `/design-with-claude:design-piece` | Diseña una pieza a partir de un pedido corto y entrega PNG + PSD + `.jsx`, o la arma en Figma | `/design-with-claude:design-piece Historia para Raíz: "LLEGARON LAS PEONÍAS". Usá la foto adjunta.` |
-| `/design-with-claude:design-from-ideas` | Convierte una idea (textura, época, artista, sensación) en una dirección de diseño, espera tu OK y diseña | `/design-with-claude:design-from-ideas Historia inspirada en los carteles de cine de los 70.` |
-| `/design-with-claude:render-3d` | Hace un título 3D (letras infladas, gotas, borde brillante) para la pieza | `/design-with-claude:render-3d "SPOOKY CLASS", letras crema con gotas sobre base roja, como el post adjunto.` |
-| `/design-with-claude:design-folder` | Crea y actualiza la carpeta de diseños para Claude Code | `/design-with-claude:design-folder Creá la carpeta de diseños en Documentos y agregá BRAVA.` |
+| `/capas:brand-setup` | Configura una marca (colores, tipografías, logo, tono, links) a partir de archivos, su web o su Instagram, o guarda un estilo aprobado | `/capas:brand-setup Configurá la marca de "Raíz" con su web raizflores.com y su Instagram @raiz.flores.` |
+| `/capas:design-piece` | Diseña una pieza a partir de un pedido corto y entrega PNG + PSD + `.jsx`, o la arma en Figma | `/capas:design-piece Historia para Raíz: "LLEGARON LAS PEONÍAS". Usá la foto adjunta.` |
+| `/capas:design-from-ideas` | Convierte una idea (textura, época, artista, sensación) en una dirección de diseño, espera tu OK y diseña | `/capas:design-from-ideas Historia inspirada en los carteles de cine de los 70.` |
+| `/capas:render-3d` | Hace un título 3D (letras infladas, gotas, borde brillante) para la pieza | `/capas:render-3d "SPOOKY CLASS", letras crema con gotas sobre base roja, como el post adjunto.` |
+| `/capas:design-folder` | Crea y actualiza la carpeta de diseños para Claude Code | `/capas:design-folder Creá la carpeta de diseños en Documentos y agregá BRAVA.` |
 
 Del plugin **Marketing** (si lo tenés):
 
@@ -257,6 +269,13 @@ Del plugin **Marketing** (si lo tenés):
 
 ## Changelog
 
+- **0.8.0** — New name: **Capas** (before, design-with-claude). Existing Claude Code installs move by themselves.
+  - New automatic check before every delivery: text equal to the brief, cut, covered or overlapping elements, contrast, safe zone, and PSD, PNG and `.jsx` in agreement.
+  - PSD: the preview other apps show is no longer black, files are compressed and much smaller, and text keeps the font's kerning. Older PSDs still open fine in Photoshop; regenerate them if you need the preview.
+  - Formats: separate safe zones for stories, Reels, vertical ads and Reel covers; 3:4 posts; the profile-grid crop. Figma plan requirements updated.
+  - 3D titles: the rim grows evenly (round drips and corners instead of pointed ones), clean edges, the graphics card is used when there is one, and it works with Blender 4.5 to 5.3.
+  - Design folder: each brand's `CLAUDE.md` takes fonts, colors and tone from its `brand.md`. Run the script again after editing `brand.md` to refresh them.
+  - Tests for the scripts in `tests/`.
 - **0.7.0** — Brand sources: every link of a brand (website, social accounts, brand manual, inspiration) in the design system and brand.md, plus `fuentes.md` notes with what was learned from each link and when, so sources are not analyzed again every time. Websites become an official source (exact fonts, colors and SVG logo read from the code).
 - **0.6.0** — New `design-folder` skill: creates and keeps updated a folder per brand on your computer (CLAUDE.md, brand.md, history, styles, references, pieces, 3D configs, pending jobs for Claude Code), from requests like "add this to the design folder". Brand-setup, design-piece, render-3d and Instagram references now save into it when it exists.
 - **0.5.0** — New `render-3d` skill: inflated 3D titles with drips and a glossy rim (2D silhouette → inflate → Blender render), with a tested recipe. Design-piece now ends deliveries with 1–2 concrete routes to get closer when something is approximate (Illustrator Inflate, Blender connector, Firefly, Adobe Fonts…).
