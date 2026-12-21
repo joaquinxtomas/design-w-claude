@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 TPL = HERE / "templates"
 BRAND_TPL = HERE.parent / "brand-setup" / "references" / "brand-template.md"
-SUBDIRS = ["logos", "fuentes", "fotos", "referencias/instagram", "referencias/web", "referencias/cliente", "estilos", "3d", "piezas"]
+SUBDIRS = ["logos", "fuentes", "fotos", "referencias/instagram", "referencias/web", "referencias/cliente", "estilos", "3d", "web", "piezas"]
 
 
 def write_if_missing(path: Path, text: str):

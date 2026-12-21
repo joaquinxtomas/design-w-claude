@@ -2,7 +2,7 @@
 
 A Claude plugin for graphic designers (*capas* is Spanish for layers; it was called *design-with-claude* until 0.7): set up a brand once, ask for a piece with a short brief (or just an idea), and get it back editable in Photoshop or Figma.
 
-Built for social media work (Instagram stories, posts, flyers), but it works for any graphic piece.
+Built for social media work (Instagram stories, posts, flyers) and for the web pages of those same brands.
 
 ## Install (2 minutes)
 
@@ -58,6 +58,7 @@ Just talk to Claude. The right skill kicks in on its own, or type `/` to pick on
 | "Set up the brand from @cafelumbre's Instagram" | Looks at the profile, latest posts and highlights in your browser and builds the brand from them |
 | "Take the design of @cafelumbre's latest post and make a story for the campaign" | Skips pinned posts, reads the latest one and designs in that style |
 | "Make the title 3D: inflated cream letters with drips, like this reference" | Renders the 3D title with Blender in the workspace and builds the piece around it |
+| "Make a landing page for Café Lumbre: people should book a table" | Proposes the structure, writes the copy and SEO, builds one light HTML page and checks it on phone and desktop |
 | "Create the design folder" / "add this to the design folder" / "leave this for Claude Code" | Keeps one folder per brand on your computer (rules, brand record, styles, references, pieces, pending jobs) that Claude Code can open for the heavy work |
 
 Tip: create one Claude **Project per client**. When something in a delivery is approximate (font, 3D, photo), Claude ends with one or two concrete ways to get closer (Adobe Fonts, Illustrator 3D and Materials, Firefly…).
@@ -69,6 +70,15 @@ Tip: create one Claude **Project per client**. When something in a delivery is a
 Every piece goes through a script that measures it: text identical to your brief, nothing cut, covered or overlapping, enough contrast, and everything important inside the safe zone. Claude fixes what fails, then looks at the piece.
 
 Say whether a vertical piece is a **story**, a **Reel** or an **ad**: Reels and ads need much more free space at the bottom (672 px instead of 250).
+
+### Web pages
+
+Claude works in this order: who visits and what they should do → sections → copy → SEO → design → check. You approve the structure before it writes code.
+
+- **Real facts only.** Missing data is marked `[DATO PENDIENTE]` or `[FOTO]`, never invented.
+- **The check** opens the page at phone, tablet and desktop size and measures what search engines and people need: title, description, headings, structured data against the visible text, broken links and images, contrast, touch size, sideways scroll and weight. It never clicks or sends anything.
+- **Demos to pitch a client** are kept out of Google and say they are a proposal. For the real site, ask for the live check.
+- Rankings cannot be promised, and real speed is measured with PageSpeed Insights once the page is online.
 
 ### References from Instagram
 
@@ -82,6 +92,7 @@ Skills usually start on their own. To make sure one runs, start your message wit
 | --- | --- | --- |
 | `/capas:brand-setup` | Sets up a brand (colors, fonts, logo, tone) as a design system in Claude, from files or from its Instagram, or saves an approved style | `/capas:brand-setup Set up the brand for "Raíz", a neighborhood flower shop. Use @raiz.flores on Instagram.` |
 | `/capas:design-piece` | Designs a piece from a short brief and delivers PNG + layered PSD + `.jsx` (editable text), or builds it in Figma | `/capas:design-piece Story for Raíz: "PEONIES ARE HERE". Use the attached photo.` |
+| `/capas:web-page` | Plans, writes and builds a web page with SEO, or reviews one | `/capas:web-page Landing for "Raíz": people should order by WhatsApp. Demo to pitch.` |
 | `/capas:design-folder` | Creates and updates the design folder: one folder per brand with CLAUDE.md, brand.md, styles, references, pieces and jobs for Claude Code | `/capas:design-folder Create the design folder in Documents and add BRAVA.` |
 | `/capas:render-3d` | Renders a 3D title (inflated letters, drips, glossy rim) as a transparent PNG for the piece | `/capas:render-3d "SPOOKY CLASS", cream letters with drips on a glossy red base, like the attached post.` |
 | `/capas:design-from-ideas` | No reference? Turns an idea (texture, era, artist, feeling) into a design direction, gets your OK, then designs | `/capas:design-from-ideas A story inspired by 70s movie posters for the summer sale.` |
@@ -100,6 +111,7 @@ Useful commands from the companion **Marketing** plugin (if installed):
 | --- | --- |
 | `brand-setup` | Brand kit as a Design System artifact (or `brand.md`): logo, fonts, colors, tone, links and source notes, saved styles; from files, the website or Instagram |
 | `design-piece` | From brief to piece: PNG, layered PSD, Photoshop `.jsx` with editable text, or Figma frame |
+| `web-page` | From brief to web page: structure, copy, SEO, light HTML, checked on phone and desktop |
 | `design-from-ideas` | No exact reference: turns textures, eras, artists or feelings into a design direction |
 | `render-3d` | Inflated 3D titles (drips, glossy rim) rendered with Blender, as a transparent PNG layer |
 | `design-folder` | One folder per brand on your computer (rules, brand record, sources, styles, pieces, pending jobs) so Claude Code has the full context |
@@ -171,6 +183,7 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 | "Tomá la info de marca de [web]" / "agregá su TikTok" | Lee de la web tipografías, colores y logo exactos, suma el link a las fuentes de la marca y guarda lo aprendido |
 | "Tomá el diseño de la última publicación de @cliente y armá una historia" | Saltea las fijadas, abre la última y diseña con ese estilo |
 | "Hacé el título en 3D: letras infladas con gotas, como esta referencia" | Renderiza el título 3D y arma la pieza alrededor |
+| "Armá una landing para [cliente]: que reserven mesa" | Te propone la estructura, escribe los textos y el SEO, arma la página y la controla en celular y escritorio |
 | "Creá la carpeta de diseños" / "agregá esto a la carpeta" / "dejale esto a Claude Code" | Mantiene una carpeta por marca en tu compu para que Claude Code tenga todo el contexto |
 
 **Al final de cada entrega**, si algo quedó aproximado (una tipografía, un efecto 3D, una foto), Claude te sugiere en una o dos líneas cómo acercarte más: por ejemplo Adobe Fonts, Illustrator (3D y materiales) o Firefly.
@@ -214,6 +227,16 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 - **Tené en cuenta:** al abrir destacados, la marca ve que tu cuenta los vio. Lo que sale de capturas es aproximado: si tenés los archivos reales de la marca, pasáselos.
 - **Sin navegador:** mandale 3 a 5 capturas y hace lo mismo.
 
+#### Páginas web
+
+Claude trabaja en este orden: quién entra y qué tiene que hacer → secciones → textos → SEO → diseño → control. La estructura la aprobás vos antes de que escriba código.
+
+- **Solo datos reales.** Lo que falta queda marcado como `[DATO PENDIENTE]` o `[FOTO]`; no se inventa.
+- **El control** abre la página en tamaño celular, tablet y escritorio, y mide lo que necesitan Google y las personas: título, descripción, encabezados, datos estructurados contra lo que se ve, enlaces e imágenes rotas, contraste, tamaño de los botones, scroll hacia el costado y peso. Nunca hace clic ni envía nada.
+- **Demos para ofrecerle a un cliente:** no aparecen en Google y avisan que son una propuesta. Cuando el cliente dice que sí, pedí "pasala a sitio real" y se controla como tal.
+- **Lo que no se puede prometer:** una posición en Google. La velocidad real se mide con PageSpeed Insights cuando la página ya está online.
+- **Lo que tiene que hacer el cliente:** el dominio, su perfil de empresa en Google y Search Console. Claude te deja la lista.
+
 #### Títulos 3D
 
 - **Qué sale bien:** letras infladas, gotas, plástico brillante, gelatina, caramelo. **Qué no:** gemas, vidrio y cristal realistas.
@@ -239,6 +262,7 @@ Claude Diseño/
     ├── historial.md       todo lo que se fue agregando, con fecha
     ├── pendientes-code.md trabajos para hacer con Claude Code
     ├── logos/  fuentes/  fotos/  estilos/  3d/
+    ├── web/               la página web de la marca
     ├── referencias/       fuentes.md (lo aprendido de cada link), instagram/, web/, cliente/
     └── piezas/2026-11_campaña/   PNG, PSD, .jsx
 ```
@@ -255,6 +279,7 @@ Normalmente las skills se activan solas. Si querés asegurarte de que use una, e
 | --- | --- | --- |
 | `/capas:brand-setup` | Configura una marca (colores, tipografías, logo, tono, links) a partir de archivos, su web o su Instagram, o guarda un estilo aprobado | `/capas:brand-setup Configurá la marca de "Raíz" con su web raizflores.com y su Instagram @raiz.flores.` |
 | `/capas:design-piece` | Diseña una pieza a partir de un pedido corto y entrega PNG + PSD + `.jsx`, o la arma en Figma | `/capas:design-piece Historia para Raíz: "LLEGARON LAS PEONÍAS". Usá la foto adjunta.` |
+| `/capas:web-page` | Planifica, escribe y arma una página web con SEO, o revisa una que ya existe | `/capas:web-page Landing para "Raíz": que pidan por WhatsApp. Es una demo para ofrecerles.` |
 | `/capas:design-from-ideas` | Convierte una idea (textura, época, artista, sensación) en una dirección de diseño, espera tu OK y diseña | `/capas:design-from-ideas Historia inspirada en los carteles de cine de los 70.` |
 | `/capas:render-3d` | Hace un título 3D (letras infladas, gotas, borde brillante) para la pieza | `/capas:render-3d "SPOOKY CLASS", letras crema con gotas sobre base roja, como el post adjunto.` |
 | `/capas:design-folder` | Crea y actualiza la carpeta de diseños para Claude Code | `/capas:design-folder Creá la carpeta de diseños en Documentos y agregá BRAVA.` |
@@ -270,6 +295,7 @@ Del plugin **Marketing** (si lo tenés):
 ## Changelog
 
 - **0.8.0** — New name: **Capas** (before, design-with-claude). Existing Claude Code installs move by themselves.
+  - New `web-page` skill: structure, copy, SEO and design of web pages, a demo mode for pitching, and `check_web.py`, which checks the page on phone, tablet and desktop.
   - New automatic check before every delivery: text equal to the brief, cut, covered or overlapping elements, contrast, safe zone, and PSD, PNG and `.jsx` in agreement.
   - PSD: the preview other apps show is no longer black, files are compressed and much smaller, and text keeps the font's kerning. Older PSDs still open fine in Photoshop; regenerate them if you need the preview.
   - Formats: separate safe zones for stories, Reels, vertical ads and Reel covers; 3:4 posts; the profile-grid crop. Figma plan requirements updated.

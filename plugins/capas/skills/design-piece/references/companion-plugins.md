@@ -7,6 +7,7 @@ Find them by looking at the available skills (names and descriptions). Names cha
 | Plugin | Look for skills about | Use it for | When in the flow |
 | --- | --- | --- | --- |
 | Marketing (Anthropic) | brand voice, brand review, drafting content, campaign planning | Writing or tightening the copy of a piece in the brand's voice; checking copy against the voice; planning a week or a campaign of pieces | Before designing (copy), and when planning batches |
+| Marketing (Anthropic) | SEO audit, keyword research | Choosing the searches a site should answer, or auditing an existing site | Before structuring a web page (web-page) |
 | Design (Anthropic) | design critique, accessibility review | Reviewing the finished piece (hierarchy, contrast, legibility) before delivering | After the review checklist, before delivery |
 | Adobe (plugin or connector) | batch photo editing, background removal, resizing, social variations, fonts | Preparing photos (match color across a set, remove backgrounds, expand to vertical); finding licensed fonts; producing per-channel versions after approval | Before designing (photos, fonts) and after approval (variants) |
 | Figma (connector or plugin) | writing to the canvas, design systems | Building the piece natively in the user's Figma file when they work in Figma | Delivery |

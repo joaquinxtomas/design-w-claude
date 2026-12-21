@@ -9,8 +9,9 @@ Esta carpeta guarda el contexto de cada marca. Cada subcarpeta es una marca, con
 - Formatos por defecto: historia 1080×1920 (250 px libres arriba y abajo), post 1080×1350 (34 px libres a cada lado). Los Reels y anuncios verticales necesitan más: 270 px arriba, 672 abajo, 65 a los lados.
 - Antes de entregar, corré el control de la skill design-piece (`check_piece.py`) y corregí lo que falle.
 - Guardá cada entrega en `piezas/AAAA-MM_<campaña>/` y anotá una línea en `historial.md`.
+- Páginas web: van en `web/` de la marca, con la skill web-page y su control (`check_web.py`). Solo datos reales; lo que falta se marca `[DATO PENDIENTE]` o `[FOTO]`.
 - Mismo grosor de letra en todo un título: nunca afines o engroses letras sueltas.
-- Usá el plugin Capas (brand-setup, design-piece, design-from-ideas, render-3d, design-folder).
+- Usá el plugin Capas (brand-setup, design-piece, web-page, design-from-ideas, render-3d, design-folder).
 
 ## Cuando trabajás en esta computadora (Claude Code)
 - **Tipografías:** usá las instaladas o las de `fuentes/`; nada de aproximaciones si la real está.

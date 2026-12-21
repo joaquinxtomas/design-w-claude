@@ -38,6 +38,7 @@ Claude Diseño/                      (name in the user's language; "Claude Desig
 │   ├── referencias/cliente/        briefs and examples from the client
 │   ├── estilos/                    one <style>.md per approved style + <style>.png example
 │   ├── 3d/                         render-3d configs (.json) that worked + their renders
+│   ├── web/                        the brand's web page: index.html, fonts, images, capturas/ (screenshots)
 │   └── piezas/YYYY-MM_<campaign>/  delivered PNG, PSD, .jsx (and Figma links in a links.md)
 ```
 
@@ -71,6 +72,7 @@ What goes where:
 | Brand fact (color, font, tone, margin) | brand.md | If it is a rule ("never…", "always…"), also CLAUDE.md |
 | Approved style | estilos/<style>.md + .png | One line in CLAUDE.md "Saved styles" |
 | Delivered piece | piezas/YYYY-MM_<campaign>/ | links.md for Figma frames |
+| Web page or landing | web/ | Its address in brand.md "Sources" once published |
 | New link (website, social account, inspiration) | brand.md "Sources" + a block in referencias/fuentes.md | Design System README "Sources" if it exists |
 | What was learned from a link | Its block in referencias/fuentes.md, with today's date | brand.md if it changes the brand |
 | Instagram reference | referencias/instagram/ (+ a short note .md with what was learned) | Update brand.md if it changes the brand |

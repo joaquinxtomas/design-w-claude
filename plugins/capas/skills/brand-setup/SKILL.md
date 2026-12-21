@@ -80,6 +80,8 @@ Pick where the brand lives, in this order:
 1. **Design System artifact (preferred).** If the session's artifact tool lists a "Design System" type, create the brand there: color tokens (with contrast checked), font families and type styles, spacing and radius, logos as assets, and voice and tone in its README. It is visual, the user can open and edit it, and it persists across chats. Follow the type's own instructions for its files.
 2. **brand.md (fallback).** If there is no Design System type, use the template in `references/brand-template.md`. Save it in the connected folder (desktop app) or hand it over for the user to upload to the brand's Claude Project.
 
+For brands that will have a web page (web-page skill), also record the facts it needs with their source: address, hours, phone, booking and map links, and whether the font license covers web use.
+
 In both cases, also keep a "Sources" section (links, see above) and a short "Saved styles" section (in the design system's README, or in brand.md) and the real font names plus free fallbacks for previews. Show a short summary for the user to confirm.
 
 When proposing options (logos, font pairings), present 2 or 3 clearly labeled choices, apply one as the default, and ask the user to pick.
