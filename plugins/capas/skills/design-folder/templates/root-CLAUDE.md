@@ -7,7 +7,7 @@ Esta carpeta guarda el contexto de cada marca. Cada subcarpeta es una marca, con
 - Antes de diseñar, leé `brand.md`, `CLAUDE.md` y `estilos/` de la marca. No pidas de nuevo lo que ya está en la carpeta.
 - Entregá siempre PNG + PSD con capas + `.jsx` de texto editable, salvo que se pida otra cosa.
 - Formatos por defecto: historia 1080×1920 (250 px libres arriba y abajo), post 1080×1350 (34 px libres a cada lado). Los Reels y anuncios verticales necesitan más: 270 px arriba, 672 abajo, 65 a los lados.
-- Antes de entregar, corré el control de la skill design-piece (`check_piece.py`) y corregí lo que falle.
+- Armá cada pieza con un `spec.json` y el script `build_psd.py` de design-piece: una corrida da PNG, PSD, `.jsx` y el control. Corregí todo lo que diga `FAIL`. En `brief` va el texto exacto del pedido. Guardá el spec con la pieza; para repetir un estilo, copiá su spec de `estilos/` y cambiá los textos.
 - Guardá cada entrega en `piezas/AAAA-MM_<campaña>/` y anotá una línea en `historial.md`.
 - Páginas web: van en `web/` de la marca, con la skill web-page y su control (`check_web.py`). Solo datos reales; lo que falta se marca `[DATO PENDIENTE]` o `[FOTO]`.
 - Mismo grosor de letra en todo un título: nunca afines o engroses letras sueltas.

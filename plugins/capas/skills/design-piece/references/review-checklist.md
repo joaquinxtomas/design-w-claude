@@ -1,17 +1,16 @@
-# Review checklist (before showing)
+# Review (before showing)
 
-Run `scripts/check_piece.py` first. It measures the canvas size, the PSD preview, text equal to the brief, cut or covered text, overlaps, contrast and the safe zone. Then look at the rendered preview, not just the code, for what it cannot measure:
+First fix every `FAIL` that `build_psd.py` reports. Then look at the PNG itself and score 1–5; anything below 4 gets fixed before delivery.
 
-- [ ] The check passes, or each remaining failure is intentional and explained.
-- [ ] No text overflows its plaque or button.
-- [ ] Accents and diacritics do not collide with the line above (raise line height, or change the word if the user allows).
-- [ ] Text reads easily over busy photos; if not, strengthen the darkening behind it even when the contrast passes.
-- [ ] Line breaks make sense when read aloud; no lonely word on the last line.
-- [ ] Faces and products are not hidden by the text and sit inside the safe zone.
-- [ ] Margins and alignment match brand.md or the reference.
-- [ ] Clear hierarchy: headline first, then subhead, then call to action.
-- [ ] Logo in the right version (light or dark) and not distorted.
-- [ ] Clearly named layers in the PSD or in Figma.
-- [ ] If a fallback font was used in the preview, say so and give the real name.
+| Axis | 5 looks like |
+| --- | --- |
+| Message | Reads in 2 seconds: headline first, then subhead, then CTA. One focal point. |
+| Text | Line breaks make sense read aloud; no text overflows its button; no accent touching the line above; no widow word alone on a line. |
+| Type | Brand fonts; at most 2 families; consistent weight inside a title; tracking tight on big caps, open on small caps. |
+| Layout | Brand margins and alignment; elements on a shared edge or axis; breathing room around the CTA. |
+| Image | Sharp (not upscaled), faces and products not covered by text, veil just strong enough even on the busiest part, no third-party logos. |
+| Brand | Brand colors and logo (right light/dark version, not distorted); looks like the brand's previous pieces or the saved style. |
 
-When matching a reference, place both side by side in one image and check proportions (headline size relative to width, vertical position of the text block).
+Matching a reference: put both side by side (`side_by_side`) and compare headline size relative to width, vertical position of the text block, veil strength.
+
+Say in the delivery if a fallback font was used, with the real name.

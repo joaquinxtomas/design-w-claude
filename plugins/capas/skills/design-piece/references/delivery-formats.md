@@ -1,55 +1,29 @@
-# Delivery formats: how to build each one
+# Delivery formats
 
-## PNG preview and layered PSD (no Photoshop needed)
+## PNG + PSD + .jsx
 
-- Draw each element as a canvas-sized RGBA image (Pillow), one per layer.
-- Composite the layers in order for the PNG preview.
-- Use the helper `scripts/build_psd.py`: it takes the layer list and writes the PNG and a compressed PSD with real transparency and a correct preview (`pip install pillow numpy "psd-tools>=1.28"`). Do not write PSDs another way: a wrong preview shows as black in other apps.
-- Fonts: Pillow opens .ttf, .otf and .woff. Free fonts can be fetched with `npm pack @fontsource/<name>` (ships .woff files).
-- Text: draw it with `tracked` or `centered_text`. They keep the font's kerning, add letter spacing if asked, and record the text so the check can compare it with the brief. Convert the spacing for Photoshop: `tracking = spacing / font size × 1000`.
-- Extra weight: `stroke_width=1` in the text color slightly thickens thin fonts.
-- Worn or textured letters: multiply the alpha channel by soft noise (`wear` in the helper).
+`scripts/build_psd.py spec.json` does all three (Pillow layers → psd-tools PSD → generated .jsx → check). Do not write PSDs another way: a wrong preview shows as black in other apps, and transparency saved as a mask is awkward to edit. Notes:
 
-## .jsx script (editable text in Photoshop)
+- Text y is the baseline (as in Photoshop), so the .jsx lands where the preview shows it; it may still need a nudge of a few px, say so.
+- The .jsx hides the pixel text layer with the same name and adds "<name> (editable)" above it; it rescales if the PSD was resized and lists fonts Photoshop does not have.
+- A spec keeps `path` and `font` relative to its own folder: copy the photo, logo and fonts next to it, so the saved style works later and on another computer.
+- Pillow has no tracking: the script draws letter by letter keeping the font's kerning. `stroke` thickening is not used: a whole title keeps one weight.
+- Worn or stamped letters: `wear(layer)` from the script, as a `custom` layer.
 
-Two uses:
-1. On an open PSD: hide the pixel text layers and add real text layers in the same position.
-2. From scratch: create the document, fills, shapes and text.
+Writing a .jsx by hand (a new document from scratch, shapes): `#target photoshop`, set `app.preferences.rulerUnits = Units.PIXELS` and `typeUnits = TypeUnits.PIXELS` (restore them at the end), `doc.artLayers.add()` → `kind = LayerKind.TEXT`, `textItem.font` = PostScript name, `position` = [x, baseline], `\r` = line break, tracking in thousandths of an em. It cannot be tested without Photoshop.
 
-ExtendScript essentials:
+## HTML route (complex typography)
 
-```javascript
-#target photoshop
-app.preferences.rulerUnits = Units.PIXELS;
-app.preferences.typeUnits = TypeUnits.PIXELS;
-var doc = app.activeDocument; // or app.documents.add(1080, 1920, 72, "Name", NewDocumentMode.RGB)
-
-var l = doc.artLayers.add();
-l.kind = LayerKind.TEXT;
-l.name = "Headline";
-var t = l.textItem;
-t.contents = "LINE 1\rLINE 2";          // \r = line break
-try { t.font = "Marcellus-Regular"; } catch (e) {}  // PostScript name
-t.size = 116;
-t.tracking = -50;                        // thousandths of an em
-t.useAutoLeading = false; t.leading = 100;
-t.justification = Justification.LEFT;
-t.position = [52, 872];                  // baseline position
-```
-
-- Text position is the baseline, not the top edge: baseline = top edge + cap height.
-- Write each text as one string (`"LINE 1\rLINE 2"`), not joined pieces, so the check can find it.
-- PSDs made with versions before 0.8.0 have layer names ending in a null character: compare with `name.replace(/\u0000/g, "")`.
-- It cannot be tested without Photoshop: say it may need a small position tweak.
+For ligatures, OpenType features, mixed styles in one line or variable fonts: render each layer as an HTML page with a transparent background in headless Chromium (Playwright, `omitBackground: true`, 1080 px viewport) and pass the PNGs as `image` layers in the spec. For each one, put a `text` layer with the same name and `"opacity": 0` right before it: the PSD keeps the HTML pixels and the .jsx still replaces them with real text. The check cannot read that text: read it on the PNG.
 
 ## Figma (official connector)
 
-1. Ask for the file link (or create a new file) and open a connector session.
-2. Photos must be in the file. Upload them with the connector's upload tool; if the workspace network blocks it, upload from the browser or ask the user to drag them into Figma.
-3. Check fonts exist with `figma.listAvailableFontsAsync()` before using them.
-4. Build: a 1080×1920 frame with `clipsContent`, a "Photo" rectangle with an image fill, a "Darken" rectangle with gradients, the text block in auto layout, the logo as a component plus an instance.
-5. Review with a screenshot of the frame and fix only what is off.
-6. Writing needs a paid Figma plan (Professional, Education, Organization or Enterprise) and edit access to the file; outside the user's drafts, also a Full seat. It is free while in beta and will be charged by use later.
+1. Get the file link (or create a file) and open a connector session; load the Figma skill it requires before writing.
+2. Photos must be in the file: upload them with the connector, or ask the user to drag them in.
+3. Check fonts with `figma.listAvailableFontsAsync()` before using them.
+4. Build: frame at the format size with `clipsContent`; "Photo" rectangle with an image fill; "Darken" gradient; text in auto layout; logo as a component + instance. Use the brand's variables if the file has them.
+5. Screenshot the frame, fix only what is off. There is no PSD to measure: go through the clear areas in `formats.md` and the review checklist by eye.
+6. Writing needs a paid Figma plan (Professional, Education, Organization or Enterprise) and edit access to the file; outside the user's drafts, also a Full seat.
 
 ## Sizes and safe zones
 

@@ -1,100 +1,60 @@
 ---
 name: brand-setup
 description: >
-  This skill should be used whenever the user wants to "set up a brand", "configure a brand",
-  "load a client's brand", "build a brand kit", "create a design system for a brand", "save this
-  style", "save as a template", "take references from Instagram", "use @brand's Instagram", "get the
-  design of their latest post", or starts working with a new client; in Spanish: "configurá la
-  marca", "cargá la marca de", "armá el kit de marca", "guardá este estilo", "guardalo como
-  plantilla", "tomá referencias del Instagram de", "sacá el diseño de la última publicación". Load it before building any brand kit or design system for a client. It gathers logo,
-  fonts, colors, tone and references, records them in the session's Design System artifact (or a
-  brand.md file), and saves approved styles so later pieces take one line.
+  Set up or update a client's brand (logo, fonts, colors, tone, links, saved styles) from files, its
+  website or its Instagram, and record it in a Design System artifact or brand.md. Use for "set up /
+  load the brand", "brand kit", "design system for a brand", "save this style/template", "add this
+  link", "references from @brand", "design of their latest post"; Spanish: "configurá/cargá la marca",
+  "kit de marca", "guardá este estilo", "agregá este link", "tomá referencias del Instagram de".
 metadata:
   version: "0.8.0"
 ---
 
 # Brand setup
 
-Goal: load the brand once, so every later design request starts with full context and the user never re-uploads files or repeats rules.
+Load the brand once so every later request starts with full context. Reply in the user's language.
 
-Always reply in the user's language (the original user writes in Spanish).
+## 1. Gather
 
-## 1. Gather the material
+Ask for what is missing in one plain message; never block: record gaps as "Pending".
 
-Ask for anything missing in a single, plain-language message. Do not block work if something is missing: record it as pending in the brand record.
-
-| Material | Ideal format | If missing |
+| Material | Ideal | If missing |
 | --- | --- | --- |
-| Logo | Transparent PNG or SVG, light and dark versions | Use what exists and note the missing version |
-| Fonts | .otf/.ttf file or the exact name | See "Fonts" below |
-| Colors | HEX codes | Extract them from the logo or references and ask for confirmation |
-| References | 3 to 5 pieces that already worked, or the brand's website and social accounts | Switch to the design-from-ideas skill |
-| Links | Website, social accounts, brand manual, inspiration accounts | Ask once; record what exists |
-| Photos | Real brand photos in good resolution | Use free stock (Unsplash) and say so |
-| Tone | 4 or 5 lines | Propose a tone from the references and confirm it |
+| Logo | SVG or transparent PNG, light and dark | Use what exists, note the missing version |
+| Fonts | .otf/.ttf or exact name | See Fonts |
+| Colors | HEX | From the website code, logo or references; confirm |
+| References | 3–5 pieces that worked, website, social accounts | design-from-ideas |
+| Links | Website, socials, brand manual, inspiration | Ask once |
+| Photos | Real, high resolution | Free stock (Unsplash), say so |
+| Tone | 4–5 lines | Propose from the references; confirm |
 
-## References from Instagram
+- **Website, socials, inspiration links:** follow `references/sources.md` (sources list + dated source notes in `fuentes.md`; exact fonts, HEX and SVG logo from the site's code; read the notes before browsing again).
+- **Instagram** (`@brand`, a post link, "their latest post"): follow `references/instagram-references.md` (user's own browser session, read-only, normal pace, skip pinned posts, screenshots as fallback). Mark findings as approximate and ask for the real files.
 
-If the user gives an Instagram account or post (`@brand`, a link) or asks for the design of the brand's latest post, read `references/instagram-references.md` and follow it: browser with the user's own session, read-only and at a normal pace, skip pinned posts, highlights for stories, and screenshots as the fallback. Record what it finds as approximate and ask for the real files.
+## 2. Analyze references
 
-## Sources: website, social accounts and inspiration
-
-Keep every link of the brand together and learn from each one only once. Read `references/sources.md` and follow it:
-
-- **Sources list** in the Design System README (and brand.md, for Claude Code), split into brand (authoritative) and inspiration.
-- **Source notes** in `fuentes.md`: what each link taught (exact fonts and colors from the website's code, design rules, tone, campaigns), with the date checked. Use the notes before browsing again; recheck only when they are old, the user asks, or the task is about something new.
-- **Websites:** read text and code for exact font names, HEX colors and the SVG logo. Web font files are for the web only: record the name, do not design with the file.
-
-## Companion plugins
-
-- **Marketing installed:** use its brand-voice skill to write the voice and tone section (and its guidelines file if it creates one), so copy and design share one voice.
-- **Adobe installed:** use it to suggest licensed fonts and to clean up the logo or reference photos.
-- **Theme-factory available:** use it to propose palette and font pairings when the brand has none.
-
-Match skills by purpose, never require them, and see `../design-piece/references/companion-plugins.md` for the full flow.
-
-## 2. Analyze the references
-
-If there are reference pieces, look at them and describe them concretely (in px on a 1080-wide canvas):
-
-- Margins, alignment and safe zone (per format, see `../design-piece/references/formats.md`).
-- Type hierarchy: sizes, line height, letter spacing, uppercase or not.
-- Photo treatment: darkening, gradients, crops.
-- Logo and call-to-action placement.
+Describe concretely on a 1080-wide canvas: margins, alignment, safe zone (per format: `../design-piece/references/formats.md`); type hierarchy (sizes, line height, tracking, case); photo treatment (veil, gradient, crop); logo and CTA placement. These numbers become the brand's layout rules and the defaults of future specs.
 
 ## Fonts
 
-Offer options without imposing one; the user picks how to find it:
+Best: the brand's real font (file or exact name). Otherwise offer, without imposing: fitting free fonts, Adobe Fonts (Adobe connector can search), or identifying it from an image (Photoshop → Type → Match Font). Record the real name and PostScript name for scripts and Figma, plus a free fallback for previews when the real file cannot be used.
 
-- Use the brand's real font (file or exact name). Best option.
-- Suggest fonts that fit the idea (free ones or ones the user already has).
-- Adobe Fonts, if the user has Creative Cloud: the Adobe connector can search and recommend fonts.
-- Identify a font from an image: Photoshop → Type → Match Font, or Adobe Fonts visual search.
+## 3. Record
 
-If the font cannot be downloaded into the workspace (e.g. Adobe Fonts), record the real name for scripts and Figma, plus a similar free alternative for previews.
+1. **Design System artifact** (preferred, if the artifact tool lists that type): color tokens (contrast checked), font families and type styles, spacing, logos as assets, voice in the README. Follow the type's own instructions.
+2. **brand.md** (fallback): `references/brand-template.md`, saved in the connected folder or handed over for the brand's Project.
 
-## 3. Record the brand
+If the brand will have a web page (web-page), also record the facts it needs with their source: address, hours, phone, booking and map links, and whether the font license covers web use.
 
-Pick where the brand lives, in this order:
+Both keep "Sources", "Saved styles" and real font names with fallbacks. Show a short summary to confirm. When proposing options (logos, pairings), give 2–3 labeled choices, apply one as default, let the user pick.
 
-1. **Design System artifact (preferred).** If the session's artifact tool lists a "Design System" type, create the brand there: color tokens (with contrast checked), font families and type styles, spacing and radius, logos as assets, and voice and tone in its README. It is visual, the user can open and edit it, and it persists across chats. Follow the type's own instructions for its files.
-2. **brand.md (fallback).** If there is no Design System type, use the template in `references/brand-template.md`. Save it in the connected folder (desktop app) or hand it over for the user to upload to the brand's Claude Project.
+Companions: Marketing's brand-voice skill for the voice section; Adobe for licensed fonts and logo cleanup; theme-factory for palette and pairing when the brand has none (`../design-piece/references/companion-plugins.md`).
 
-For brands that will have a web page (web-page skill), also record the facts it needs with their source: address, hours, phone, booking and map links, and whether the font license covers web use.
+## Saving a style
 
-In both cases, also keep a "Sources" section (links, see above) and a short "Saved styles" section (in the design system's README, or in brand.md) and the real font names plus free fallbacks for previews. Show a short summary for the user to confirm.
+When an approved piece is saved ("save this as 'closed today'"), add to "Saved styles": name, purpose, layout (sizes and positions), fonts and sizes, photo treatment, the minimal request that reproduces it, and the piece's `spec.json` with the files it uses (design folder: `estilos/<style>.json`), so the next piece is a copy of the spec with new text.
 
-When proposing options (logos, font pairings), present 2 or 3 clearly labeled choices, apply one as the default, and ask the user to pick.
+## After
 
-
-## Design folder
-
-If the user keeps a design folder (see the design-folder skill), save what this skill produced there and add a line to the brand's historial.md: brand.md, CLAUDE.md, logos and fonts in the brand's folder; a new brand gets its folder created.
-
-## 4. Suggest a Project
-
-If the user does not work inside one Claude Project per brand, recommend it in one line: one Project per client, with the brand (design system or brand.md), logo, fonts and references, and the fixed rules in the Project instructions.
-
-## Saving a style that worked
-
-When the user approves a piece and asks to save it ("save this as the 'closed today' template"), add an entry to the "Saved styles" section (design system README or brand.md) with: name, purpose, key sizes and positions, fonts and sizes, photo treatment, and the minimal request that reproduces it. Next time, one line is enough.
+- No Project per client yet → recommend it in one line (brand record, logo, fonts, references; fixed rules in the Project instructions).
+- Design folder (if the user keeps one): brand.md, CLAUDE.md, logos and fonts in the brand's folder (create it for a new brand), one line in `historial.md`.

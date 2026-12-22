@@ -38,6 +38,7 @@ This plugin is the glue; these do specialized parts and it uses them automatical
 | **Design** (Anthropic) | Customize → Plugins → Discover | Critique of the piece before delivery (hierarchy, contrast) |
 | **Adobe** | Customize → Plugins → Discover (or the Adobe connector) | Photo prep, licensed fonts, per-channel versions |
 | **Figma** | Settings → Connectors | Build pieces natively in your Figma file |
+| **CoDesign** (IMG.LY) | Customize → Plugins, if your directory lists it | Turn a flat reference into editable layers, animated version of an approved piece, more formats |
 
 ### How it all fits
 
@@ -64,6 +65,10 @@ Just talk to Claude. The right skill kicks in on its own, or type `/` to pick on
 Tip: create one Claude **Project per client**. When something in a delivery is approximate (font, 3D, photo), Claude ends with one or two concrete ways to get closer (Adobe Fonts, Illustrator 3D and Materials, Firefly…).
 
 **Claude or Claude Code?** Use the Claude app day to day (brands, references, pieces, Figma). Use Claude Code (desktop app → Code) for heavy work on your computer: faster 3D with your GPU, your installed fonts, running the `.jsx` in Photoshop, big batches. Claude Code reads the design folder, not your Projects or chats.
+
+### One spec per piece
+
+Each piece is a small JSON file (layers, text, positions). From it Claude builds the PNG, the PSD and the `.jsx`, so the three always match. Save an approved piece as a style and the next one is a copy with new text or a new photo.
 
 ### Checked before you see it
 
@@ -165,6 +170,7 @@ El plugin funciona solo, pero **si tenés estos instalados los usa** para su par
 | **Design** | Personalizar → Plugins → Discover | Revisa la pieza antes de entregarla (jerarquía, contraste, legibilidad) |
 | **Adobe** | Personalizar → Plugins → Discover | Prepara fotos, busca fuentes y genera las versiones para cada red |
 | **Figma** | Configuración → Conectores | Arma las piezas directo en tu archivo de Figma |
+| **CoDesign** (IMG.LY) | Personalizar → Plugins, si aparece en tu directorio | Separa en capas una referencia plana, hace la versión animada de una pieza aprobada y más formatos |
 
 Para Adobe y Figma, la primera vez te pide iniciar sesión con tu cuenta.
 
@@ -194,6 +200,7 @@ Trabajá con un **Proyecto de Claude por cliente** y hablale normal:
 - **PSD**: el archivo de Photoshop con cada elemento en su capa y con nombre (Foto, Título, Logo…). Ojo: acá **los textos vienen como imagen**.
 - **Script `.jsx`**: convierte esos textos en **texto editable de verdad** (misma letra, tamaño y posición).
 - **Tipografías** (si hacen falta): los archivos de las fuentes para instalar.
+- **La ficha de la pieza** (`.json`): la receta con capas, textos y posiciones. Si guardás el estilo, repetir la pieza con otro texto o foto es cambiar dos valores, sin rediseñar.
 
 **Antes de mostrártela, Claude la mide** con un script: que el texto sea igual al que pediste, que nada quede cortado, tapado o encimado, que haya contraste y que todo lo importante esté en la zona segura. Corrige lo que falle y después la mira.
 
@@ -296,6 +303,8 @@ Del plugin **Marketing** (si lo tenés):
 
 - **0.8.0** — New name: **Capas** (before, design-with-claude). Existing Claude Code installs move by themselves.
   - New `web-page` skill: structure, copy, SEO and design of web pages, a demo mode for pitching, and `check_web.py`, which checks the page on phone, tablet and desktop.
+  - Each piece is built from one JSON spec: PNG, PSD and `.jsx` come out of a single run and always match. Headlines can fit a width, layers can have soft shadows, and saved styles keep their spec.
+  - Shorter skills and descriptions, so Claude loads less text for the same work. The Adobe guide is now part of the companion plugins, the review has a score, and CoDesign is a companion.
   - New automatic check before every delivery: text equal to the brief, cut, covered or overlapping elements, contrast, safe zone, and PSD, PNG and `.jsx` in agreement.
   - PSD: the preview other apps show is no longer black, files are compressed and much smaller, and text keeps the font's kerning. Older PSDs still open fine in Photoshop; regenerate them if you need the preview.
   - Formats: separate safe zones for stories, Reels, vertical ads and Reel covers; 3:4 posts; the profile-grid crop. Figma plan requirements updated.

@@ -1,4 +1,4 @@
-"""Run with: pip install pytest pillow numpy psd-tools scipy && pytest tests"""
+"""Run with: pip install pytest pillow numpy psd-tools fonttools scipy && pytest tests"""
 import json
 import subprocess
 import sys
@@ -19,40 +19,40 @@ import check_piece             # noqa: E402
 W, H = 1080, 1920
 
 
-def font(size):
-    return ImageFont.load_default(size)
+@pytest.fixture(scope="module")
+def ttf(tmp_path_factory):
+    f = tmp_path_factory.mktemp("f") / "f.ttf"
+    f.write_bytes(ImageFont.load_default(20).font_bytes)
+    return str(f)
 
 
-def layer(text, y, size=110, color=(255, 255, 255, 255), x=None, spacing=0):
-    im = b.canvas(W, H)
-    d = ImageDraw.Draw(im)
-    if x is None:
-        b.centered_text(d, W, y, text, font(size), color, spacing)
-    else:
-        b.tracked(d, x, y, text, font(size), color, spacing)
-    return im
+def spec(tmp, ttf, title={}, sub={}, extra=(), **top):
+    s = {"format": "story", "brief": {"Título": "ABRIMOS TARDE", "Bajada": "Hoy desde las 12"}, "layers": [
+        {"type": "fill", "name": "Foto", "color": "#283C32"},
+        {"type": "text", "name": "Título", "text": "ABRIMOS\nTARDE", "font": ttf, "size": 150, "leading": 1.1,
+         "color": "#FFFFFF", "x": 540, "y": 900, "align": "center", **title},
+        {"type": "text", "name": "Bajada", "text": "Hoy desde las 12", "font": ttf, "size": 50,
+         "color": "#FFFFFF", "x": 540, "y": 1250, "align": "center", **sub}, *extra], **top}
+    f = tmp / "p.json"
+    f.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+    return f
 
 
-def piece(tmp, headline=None, sub=None, extra=(), back=(40, 60, 50, 255)):
-    layers = [("Foto", Image.new("RGBA", (W, H), back)),
-              ("Título", headline or layer("ABRIMOS TARDE", 800)),
-              ("Bajada", sub or layer("Hoy desde las 12", 1000, 50)), *extra]
-    b.save(layers, tmp / "p.png", tmp / "p.psd")
-    return tmp / "p.psd"
-
-
-def check(psd, *args, fmt="story", title="ABRIMOS TARDE"):
-    r = subprocess.run([sys.executable, SKILLS / "design-piece/scripts/check_piece.py", psd, "--format", fmt,
-                        "--text", f"Título={title}", "--text", "Bajada=Hoy desde las 12", *args],
-                       capture_output=True, text=True)
+def run(f):
+    r = subprocess.run([sys.executable, SKILLS / "design-piece/scripts/build_psd.py", f], capture_output=True, text=True)
     assert "Traceback" not in r.stderr, r.stderr
     return r.returncode, r.stdout
 
 
-def test_psd_preview_names_and_size(tmp_path):
-    p = PSDImage.open(piece(tmp_path))
-    assert p.size == (W, H)
-    assert [l.name for l in p] == ["Foto", "Título", "Bajada"]
+def fails(out, words):
+    return any(words in l and l.startswith("FAIL ") for l in out.splitlines())
+
+
+def test_piece_from_spec(tmp_path, ttf):
+    code, out = run(spec(tmp_path, ttf))
+    assert code == 0 and "WARN " not in out, out
+    p = PSDImage.open(tmp_path / "p.psd")
+    assert p.size == (W, H) and [l.name for l in p] == ["Foto", "Título", "Bajada"]
     diff = np.abs(np.asarray(p.topil().convert("RGB"), int) - np.asarray(Image.open(tmp_path / "p.png"), int))
     assert diff.max() <= 2
     for l in p:                                             # real transparency, no layer masks
@@ -60,45 +60,95 @@ def test_psd_preview_names_and_size(tmp_path):
         assert l.tagged_blocks.get_data(Tag.UNICODE_LAYER_NAME) == l.name
         assert sorted(c.id for c in l._record.channel_info) == [-1, 0, 1, 2]
     assert (tmp_path / "p.psd").stat().st_size < 1_000_000
+    assert (tmp_path / "p.jsx").read_text(encoding="utf-8").isascii()
 
 
-def test_kerning_is_kept():
-    d, f = ImageDraw.Draw(b.canvas()), font(150)
-    assert b.tracked_width(d, "AVATAR", f) == d.textlength("AVATAR", font=f)
-    assert b.tracked_width(d, "AVATAR", f, 10) == pytest.approx(d.textlength("AVATAR", font=f) + 50, abs=1)
-
-
-def test_good_piece_passes(tmp_path):
-    psd = piece(tmp_path)
-    (tmp_path / "p.jsx").write_text('t.contents = "ABRIMOS\\rTARDE"; u.contents = "Hoy desde las 12";', encoding="utf-8")
-    code, out = check(psd, "--png", tmp_path / "p.png", "--jsx", tmp_path / "p.jsx")
-    assert code == 0 and "WARN" not in out, out
+def test_kerning_is_kept(ttf):
+    d, f = ImageDraw.Draw(b.canvas()), ImageFont.truetype(ttf, 150)
+    assert b._line_width(d, "AVATAR", f, 0) == d.textlength("AVATAR", font=f)
+    _, plain = b.text_layer(W, H, "AVATAR", ttf, 150, x=100, y=500)
+    _, wide = b.text_layer(W, H, "AVATAR", ttf, 150, x=100, y=500, tracking=100)
+    assert wide["box"][2] - plain["box"][2] == pytest.approx(75, abs=2)
 
 
 @pytest.mark.parametrize("kw, expected", [
-    (dict(headline=layer("ABRIMOS TARDE", 100)), "safe zone: out by"),
-    (dict(headline=layer("ABRIMOS TARDE", 800, x=600)), "probably cut"),
-    (dict(headline=layer("ABRIMOS TARDE", 800, color=(70, 90, 80, 255))), "contrast"),
-    (dict(sub=layer("Hoy desde las 12", 830, 50)), "overlaps Título"),
-    (dict(extra=[("Tapa", layer("ABRIMOS TARDE", 800, color=(0, 0, 0, 255)))]), "covered by layers above"),
-    (dict(headline=layer("ABRIMOS TADRE", 800)), "the brief says"),
+    (dict(title={"y": 200}), "safe zone: out by"),
+    (dict(title={"x": 900}), "probably cut"),
+    (dict(title={"x": 330}, margin=200), "Título margin"),
+    (dict(title={"color": "#465A50"}), "contrast"),
+    (dict(sub={"y": 880}), "overlaps Título"),
+    (dict(extra=[{"type": "rect", "name": "Tapa", "box": [300, 800, 300, 300], "color": "#000000"}]), "covered by layers above"),
+    (dict(title={"text": "ABRIMOS\nTADRE"}), "the brief says"),
 ])
-def test_bad_pieces_fail(tmp_path, kw, expected):
-    code, out = check(piece(tmp_path, **kw))
-    assert code == 1
-    assert any(expected in l and l.startswith("FAIL") for l in out.splitlines()), out
+def test_bad_pieces_fail(tmp_path, ttf, kw, expected):
+    code, out = run(spec(tmp_path, ttf, **kw))
+    assert code == 1 and fails(out, expected), out
 
 
-def test_reel_is_stricter_than_story(tmp_path):
-    psd = piece(tmp_path, sub=layer("Hoy desde las 12", 1400, 50))
-    assert check(psd)[0] == 0
-    assert check(psd, fmt="reel")[0] == 1
+def test_reel_is_stricter_than_story(tmp_path, ttf):
+    low = {"y": 1500}
+    assert run(spec(tmp_path, ttf, sub=low))[0] == 0
+    assert run(spec(tmp_path, ttf, sub=low, format="reel"))[0] == 1
 
 
-def test_jsx_with_other_text_fails(tmp_path):
-    psd = piece(tmp_path)
-    (tmp_path / "p.jsx").write_text('t.contents = "ABRIMOS TADRE"; u.contents = "Hoy desde las 12";', encoding="utf-8")
-    assert check(psd, "--jsx", tmp_path / "p.jsx")[0] == 1
+def test_missing_brief_and_small_photo_warn(tmp_path, ttf):
+    Image.new("RGB", (300, 500), (20, 30, 25)).save(tmp_path / "foto.jpg")
+    f = spec(tmp_path, ttf)
+    s = json.loads(f.read_text(encoding="utf-8"))
+    del s["brief"]
+    s["layers"][0] = {"type": "photo", "name": "Foto", "path": "foto.jpg"}      # relative to the spec
+    f.write_text(json.dumps(s), encoding="utf-8")
+    code, out = run(f)
+    assert code == 0 and "WARN  brief" in out and "photo enlarged 3.84x" in out, out
+
+
+def test_logo_is_checked_and_button_may_hold_text(tmp_path, ttf):
+    Image.new("RGBA", (200, 100), (255, 200, 0, 255)).save(tmp_path / "logo.png")
+    logo = {"type": "image", "name": "Logo", "path": "logo.png", "x": 440, "y": 1820}
+    assert fails(run(spec(tmp_path, ttf, extra=[logo]))[1], "Logo safe zone")
+    f = spec(tmp_path, ttf, sub={"color": "#000000", "shadow": {}})
+    s = json.loads(f.read_text(encoding="utf-8"))
+    s["layers"].insert(2, {"type": "rect", "name": "Botón", "box": [290, 1180, 500, 110], "color": "#FFFFFF", "key": True})
+    f.write_text(json.dumps(s), encoding="utf-8")
+    code, out = run(f)
+    assert code == 0 and "OK    Botón safe zone" in out, out
+
+
+def test_rect_is_exact_and_smooth():
+    for radius in (0, 40):
+        im = b.rect(W, H, [100, 200, 300, 120], "#F2B632", radius)
+        assert im.getbbox() == (100, 200, 400, 320) and im.getpixel((250, 260)) == (242, 182, 50, 255)
+    corner = np.asarray(im.crop((100, 200, 140, 240)).getchannel("A"))
+    assert ((corner > 0) & (corner < 255)).sum() > 30
+
+
+def test_html_text_route(tmp_path, ttf):
+    """An invisible text layer feeds the .jsx while an image with the same name has the pixels."""
+    im = Image.new("RGBA", (500, 120), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((10, 10), "ABRIMOS", font=ImageFont.truetype(ttf, 90), fill="white")
+    im.save(tmp_path / "t.png")
+    code, out = run(spec(tmp_path, ttf, title={"opacity": 0},
+                         extra=[{"type": "image", "name": "Título", "path": "t.png", "x": 290, "y": 800}]))
+    assert code == 0 and "WARN  Título text" in out and "OK    Título in .jsx" in out, out
+
+
+def test_jsx_runs_and_replaces_text(tmp_path, ttf):
+    """Run the script in Node against a minimal stand-in for Photoshop."""
+    run(spec(tmp_path, ttf))
+    code = (tmp_path / "p.jsx").read_text(encoding="utf-8").replace("#target photoshop", "")
+    fake = """
+var Units={PIXELS:1},TypeUnits={PIXELS:1},LayerKind={TEXT:1},Justification={LEFT:"l",CENTER:"c",RIGHT:"r"},ElementPlacement={PLACEBEFORE:1},alerts=[];
+function UnitValue(v){this.v=v} function SolidColor(){this.rgb={}} function alert(m){alerts.push(m)}
+var L=["Bajada","T\u00edtulo","Foto"].map(function(n){return {name:n,visible:true}});
+L.add=function(){var l={textItem:{},visible:true,move:function(p){var a=L.indexOf(l);L.splice(a,1);L.splice(L.indexOf(p),0,l)}};L.unshift(l);return l};
+var app={documents:[1],preferences:{rulerUnits:0,typeUnits:0},activeDocument:{width:{as:function(){return 540}},artLayers:L}};
+%s
+console.log(JSON.stringify([L.map(function(l){return [l.name,l.visible,l.textItem&&l.textItem.contents,l.textItem&&l.textItem.size.v]}),alerts]));""" % code
+    out = subprocess.run(["node", "-e", fake], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [[["Bajada (editable)", True, "Hoy desde las 12", 25], ["Bajada", False, None, None],
+                                       ["Título (editable)", True, "ABRIMOS\rTARDE", 75], ["Título", False, None, None],
+                                       ["Foto", True, None, None]], []]
 
 
 def test_formats_doc_matches_script():
@@ -132,7 +182,7 @@ def test_design_folder_fills_brand_rules(tmp_path):
     assert "{{" not in claude.read_text(encoding="utf-8") and "pendiente" in claude.read_text(encoding="utf-8")
     t = brand.read_text(encoding="utf-8")
     t = t.replace("primary ___, secondary ___", "primary #AA0011, secondary ___").replace(
-        "Headlines: [real name] (preview fallback: ___)", "Headlines: Chicle").replace(
+        "  - Headlines: ", "  - Headlines: Chicle").replace(
         "- Tone: (e.g. warm, short sentences, no emojis)", "- Tone: cercano, frases cortas")
     brand.write_text(t, encoding="utf-8")
     claude.write_text(claude.read_text(encoding="utf-8") + "\n- Nunca usar amarillo\n", encoding="utf-8")

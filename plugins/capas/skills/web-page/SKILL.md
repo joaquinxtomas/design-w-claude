@@ -79,7 +79,7 @@ The page, the screenshots, and in a few lines: what is still pending (`[DATO PEN
 
 With a design folder, save the page in the brand's `web/` and add a line to historial.md. If the user's project already has its own folders (for example `clientes/<name>/web/`), use those and do not create a second structure.
 
-Once approved, offer to save the page's structure and direction as a named style, as design-piece does.
+Once approved, offer to save the page's structure and direction as a named style with brand-setup.
 
 ## Demos: a page for a business that has not hired the user yet
 
